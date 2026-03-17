@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>chaptr — Find the career that changes your life</title>
+  <meta name="description" content="Chaptr combines every job source with AI that understands your skills, your experience, and the paths most people never find.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; color: #111827; background: #fff; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; cursor: pointer; }
+
+    /* Nav */
+    nav { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid #f3f4f6; background: rgba(255,255,255,0.8); backdrop-filter: blur(16px); }
+    .nav-inner { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; height: 4rem; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.025em; }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-link { font-size: 0.875rem; color: #6b7280; transition: color 0.2s; }
+    .nav-link:hover { color: #111827; }
+    .btn-primary { padding: 0.625rem 1.25rem; background: #111827; color: #fff; font-size: 0.875rem; font-weight: 600; border-radius: 0.5rem; transition: background 0.2s; }
+    .btn-primary:hover { background: #1f2937; }
+
+    /* Hero */
+    .hero { padding: 3rem 1.5rem 1rem; text-align: center; position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 50%, rgba(79,70,229,0.06) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(124,58,237,0.04) 0%, transparent 50%); pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; max-width: 48rem; margin: 0 auto; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.75rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 1.5rem; }
+    .hero-accent { background: linear-gradient(135deg, #4f46e5, #7c3aed, #4f46e5); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: gradient-shift 6s ease infinite; }
+    @keyframes gradient-shift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    .hero p { font-size: 1.125rem; color: #6b7280; max-width: 36rem; margin: 0 auto 2.5rem; line-height: 1.6; }
+    .hero-buttons { display: flex; flex-direction: column; gap: 0.75rem; justify-content: center; align-items: center; }
+    @media (min-width: 640px) { .hero-buttons { flex-direction: row; } }
+    .btn-hero { padding: 0.875rem 2rem; font-size: 0.875rem; font-weight: 600; border-radius: 0.5rem; transition: all 0.2s; }
+    .btn-hero-primary { background: #111827; color: #fff; }
+    .btn-hero-primary:hover { background: #1f2937; box-shadow: 0 4px 12px rgba(17,24,39,0.1); }
+    .btn-hero-secondary { border: 1px solid #e5e7eb; color: #4b5563; }
+    .btn-hero-secondary:hover { background: #f9fafb; }
+    .hero-note { font-size: 0.75rem; color: #9ca3af; margin-top: 1rem; }
+
+    /* How it works */
+    .how-it-works { padding: 5rem 1.5rem; }
+    .how-inner { max-width: 56rem; margin: 0 auto; }
+    .section-label { font-size: 0.875rem; font-weight: 600; color: #4f46e5; text-align: center; margin-bottom: 0.75rem; }
+    .section-title { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -0.025em; text-align: center; margin-bottom: 3.5rem; }
+    .steps { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 768px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+    .step { text-align: center; }
+    .step-num { width: 2.75rem; height: 2.75rem; background: #4f46e5; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; margin: 0 auto 1.25rem; }
+    .step h3 { font-weight: 700; font-size: 1.125rem; margin-bottom: 0.5rem; }
+    .step p { font-size: 0.875rem; color: #6b7280; line-height: 1.6; }
+
+    /* Pricing */
+    .pricing { padding: 5rem 1.5rem; border-top: 1px solid #f3f4f6; }
+    .pricing-inner { max-width: 64rem; margin: 0 auto; }
+    .pricing-subtitle { color: #6b7280; text-align: center; margin-bottom: 3.5rem; }
+    .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; max-width: 64rem; margin: 0 auto; }
+    @media (min-width: 768px) { .pricing-grid { grid-template-columns: repeat(3, 1fr); } }
+    .pricing-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 1rem; padding: 1.75rem; display: flex; flex-direction: column; }
+    .pricing-card.featured { border: 2px solid #4f46e5; box-shadow: 0 4px 24px rgba(79,70,229,0.1); }
+    .pricing-tier { font-size: 0.875rem; font-weight: 600; color: #6b7280; margin-bottom: 0.25rem; }
+    .pricing-card.featured .pricing-tier { color: #4f46e5; }
+    .pricing-badge { display: inline-block; font-size: 0.625rem; font-weight: 700; color: #fff; background: #4f46e5; padding: 0.125rem 0.5rem; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em; margin-left: 0.5rem; vertical-align: middle; }
+    .pricing-badge.green { background: #059669; color: #fff; }
+    .pricing-amount { font-size: 2.5rem; font-weight: 800; }
+    .pricing-period { font-size: 0.875rem; color: #6b7280; }
+    .pricing-note { font-size: 0.75rem; color: #9ca3af; margin-bottom: 1.25rem; }
+    .pricing-desc { font-size: 0.875rem; color: #6b7280; margin-bottom: 1.5rem; }
+    .pricing-features { list-style: none; flex: 1; }
+    .pricing-features li { display: flex; gap: 0.625rem; font-size: 0.875rem; color: #4b5563; margin-bottom: 0.75rem; }
+    .pricing-features li::before { content: ''; display: block; width: 1rem; height: 1rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234f46e5' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center/contain no-repeat; flex-shrink: 0; margin-top: 0.125rem; }
+    .pricing-btn { display: block; width: 100%; padding: 0.75rem; margin-top: 2rem; text-align: center; font-size: 0.875rem; font-weight: 600; border-radius: 0.5rem; border: 1px solid #e5e7eb; color: #374151; transition: background 0.2s; }
+    .pricing-btn:hover { background: #f9fafb; }
+    .pricing-btn.primary { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+    .pricing-btn.primary:hover { background: #4338ca; }
+
+    /* CTA */
+    .cta { padding: 5rem 1.5rem; border-top: 1px solid #f3f4f6; text-align: center; }
+    .cta-inner { max-width: 36rem; margin: 0 auto; }
+    .cta h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 1rem; }
+    .cta p { color: #6b7280; margin-bottom: 2rem; }
+    .cta-note { font-size: 0.75rem; color: #9ca3af; margin-top: 1rem; }
+
+    /* Footer */
+    footer { border-top: 1px solid #f3f4f6; padding: 2.5rem 1.5rem; }
+    .footer-inner { max-width: 72rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+    @media (min-width: 640px) { .footer-inner { flex-direction: row; justify-content: space-between; } }
+    .footer-links { display: flex; gap: 1.5rem; font-size: 0.75rem; color: #9ca3af; }
+    .footer-links a:hover { color: #4b5563; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <span class="logo">chaptr</span>
+      <div class="nav-links">
+        <a href="#pricing" class="nav-link" style="display:none;">Pricing</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#" class="nav-link">Log In</a>
+        <a href="#" class="btn-primary">Get Started Free</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>Find the career that<br><span class="hero-accent">changes your life.</span></h1>
+      <p>Chaptr combines every job source with AI that understands your skills, your experience, and the paths most people never find.</p>
+      <div class="hero-buttons">
+        <a href="#" class="btn-hero btn-hero-primary">Start Your Plan — Free</a>
+        <a href="#how-it-works" class="btn-hero btn-hero-secondary">See How It Works</a>
+      </div>
+      <p class="hero-note">Free to start. No credit card required.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="how-inner">
+      <p class="section-label">How It Works</p>
+      <h2 class="section-title">Three minutes to your next chaptr.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Tell us who you are</h3>
+          <p>Answer a few honest questions about your skills, your experience, and where you want to go next.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>See what AI finds</h3>
+          <p>Career paths, hidden opportunities, and moves you haven't considered — matched specifically to you.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Start your new career</h3>
+          <p>Apply to matched roles, talk to your AI advisor, and take the one action that moves you forward today.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="pricing-inner">
+      <p class="section-label">Pricing</p>
+      <h2 class="section-title">Start free. Upgrade when you're ready.</h2>
+      <p class="pricing-subtitle">Start free. Upgrade when you're ready.</p>
+      <div class="pricing-grid">
+        <!-- Free -->
+        <div class="pricing-card">
+          <p class="pricing-tier">Free</p>
+          <p><span class="pricing-amount">$0</span></p>
+          <p class="pricing-note">Forever free</p>
+          <p class="pricing-desc">See where you stand.</p>
+          <ul class="pricing-features">
+            <li>Full career assessment</li>
+            <li>3 AI-generated career paths</li>
+            <li>Honest odds and timelines</li>
+            <li>Your first action today</li>
+            <li>Dashboard overview</li>
+          </ul>
+          <a href="#" class="pricing-btn">Start Free</a>
+        </div>
+        <!-- Monthly -->
+        <div class="pricing-card featured">
+          <p class="pricing-tier">Monthly <span class="pricing-badge">Popular</span></p>
+          <p><span class="pricing-amount">$19</span><span class="pricing-period">/mo</span></p>
+          <p class="pricing-note">Cancel anytime</p>
+          <p class="pricing-desc">Everything you need to land your next role.</p>
+          <ul class="pricing-features">
+            <li>Everything in Free</li>
+            <li>Personalized weekly actions</li>
+            <li>Job opportunity matching</li>
+            <li>AI-powered career advisor</li>
+            <li>Resume & profile builder</li>
+            <li>Salary negotiation tools</li>
+          </ul>
+          <a href="#" class="pricing-btn primary">Start Free</a>
+        </div>
+        <!-- Yearly -->
+        <div class="pricing-card">
+          <p class="pricing-tier">Yearly <span class="pricing-badge green">Save 35%</span></p>
+          <p><span class="pricing-amount">$149</span><span class="pricing-period">/yr</span></p>
+          <p class="pricing-note">$12.42/mo, billed annually</p>
+          <p class="pricing-desc">Best value for serious career moves.</p>
+          <ul class="pricing-features">
+            <li>Everything in Monthly</li>
+            <li>Priority support</li>
+            <li>Offer evaluation tools</li>
+            <li>Lock in the lowest price</li>
+          </ul>
+          <a href="#" class="pricing-btn">Start Free</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="cta-inner">
+      <h2>Ready to start your next chaptr?</h2>
+      <p>Take the free assessment. Get your path. Start making moves.</p>
+      <a href="#" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1rem;">Start Your Free Plan</a>
+      <p class="cta-note">Takes 3 minutes. No credit card needed.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <span class="logo" style="font-size: 0.875rem;">chaptr</span>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <span>&copy; 2026 Chaptr</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
